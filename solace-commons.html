@@ -48,7 +48,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&display=swap" />
-<link rel="stylesheet" href="assets/project.css?v=1" />
+<link rel="stylesheet" href="assets/project.css?v=2" />
 <style>
   .frame { position: relative; }
 
@@ -83,39 +83,9 @@
   }
   .mcell .n { font-family: var(--font-display); font-size: clamp(17px, 1.9vw, 24px); line-height: 1; }
 
-  /* Capital-stack band */
-  .mixband .mix-sub { margin-left: auto; font-weight: 400; letter-spacing: 0.08em; opacity: 0.6; }
-  .mixband-wrap { border-top: 1px solid var(--line); padding-top: 26px; }
-  .mixbar { display: flex; width: 100%; height: 62px; border: 1px solid var(--ink); overflow: hidden; }
-  .mix-seg { position: relative; flex: 0 0 var(--w); height: 100%; border-right: 2px solid var(--cream); overflow: hidden; }
-  .mix-seg:last-child { border-right: none; }
-  .mix-fill { position: absolute; inset: 0; transform-origin: left; }
-  .mix-seg.res .mix-fill { background: var(--ink); }
-  .mix-seg.off .mix-fill { background: var(--orange); }
-  .mix-seg.ret .mix-fill { background: var(--green); }
-  .js .mix-fill { transform: scaleX(0); transition: transform 1000ms cubic-bezier(0.22,1,0.36,1); }
-  .js .reveal.in .mix-fill { transform: scaleX(1); }
-  .mix-seg.off .mix-fill { transition-delay: 120ms; } .mix-seg.ret .mix-fill { transition-delay: 240ms; }
-  .mix-label { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); z-index: 1; pointer-events: none; }
-  .js .mix-label { opacity: 0; transition: opacity 500ms ease; } .js .reveal.in .mix-label { opacity: 1; transition-delay: 520ms; }
-  .mix-name { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); }
-  .mix-pct { display: block; margin-top: 4px; font-family: var(--font-display); font-size: clamp(15px, 1.7vw, 21px); line-height: 1; color: var(--cream); }
-  .mix-seg.off .mix-name, .mix-seg.off .mix-pct { color: var(--ink); }
-  .mix-legend { display: flex; flex-wrap: wrap; gap: 9px 28px; margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .mix-legend span { display: inline-flex; align-items: center; gap: 8px; }
-  .mix-legend i { width: 9px; height: 9px; flex: none; }
-  .mix-legend em { font-style: normal; font-weight: 400; opacity: 0.55; letter-spacing: 0.04em; margin-left: 5px; }
-
-  /* UNDERWRITING / market */
-  .uw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; border-top: 1px solid var(--line); padding-top: 30px; }
-  .uw-cell { padding: 0; }
-  .uw-use { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); }
-  .uw-rent { font-family: var(--font-display); font-size: 30px; margin: 9px 0 4px; } .uw-rent span { font-size: 13px; opacity: 0.6; }
-  .uw-note { font-size: 13px; line-height: 1.45; opacity: 0.72; }
-
   /* darken secondary text to ink */
   .crumb .cur, .crumb .sep, .spec-k, .ov-aside .k, .mcell .k, .mcell .u,
-  .uw-rent span, .uw-note, .foot-tag, .foot-h, .foot-bar, .foot-bar .sep { opacity: 1; }
+  .foot-tag, .foot-h, .foot-bar, .foot-bar .sep { opacity: 1; }
   /* reading text — Switzer (Fontshare); labels/HUD/stats stay mono */
   .ov-text p, .mhero-loc { font-family: var(--font-text); letter-spacing: 0; }
   .ov-text p { font-size: 16px; line-height: 1.75; }
@@ -131,7 +101,6 @@
   @media (max-width: 880px) {
     .spec { grid-template-columns: 1fr 1fr; } .spec-cell:nth-child(2n) { border-right: none; } .spec-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     .mgrid { grid-template-columns: repeat(3, 1fr); gap: 24px 20px; } .overview { grid-template-columns: 1fr; }
-    .uw { grid-template-columns: 1fr; gap: 30px; }
   }
   @media (max-width: 540px) { main { padding: 8px; } .mgrid { grid-template-columns: repeat(2, 1fr); } .mhero, .sec, .crumb, .cta, .foot-main { padding-left: 18px; padding-right: 18px; } .foot-main { grid-template-columns: 1fr; } }
   /* UNIT MIX as squares, one per unit, in the capital-stack band's vocabulary */
@@ -207,7 +176,6 @@
 
     <!-- THUMBNAIL INDEX -->
     <nav class="tix-rail" id="gallery" aria-label="Project renders" style="--n:3">
-      <div class="tix-count" aria-hidden="true"><b id="tixNum">01</b> / 03</div>
       <a class="on" aria-current="true" href="assets/solace/web/aerial-1690.webp" data-pswp-width="1690" data-pswp-height="931" data-pswp-srcset="assets/solace/web/aerial-480.webp 480w, assets/solace/web/aerial-960.webp 960w, assets/solace/web/aerial-1690.webp 1690w" data-label="Aerial"><picture><source type="image/avif" srcset="assets/solace/web/aerial-480.avif 480w, assets/solace/web/aerial-960.avif 960w" sizes="(max-width: 640px) 33vw, 31vw" /><img src="assets/solace/web/aerial-480.webp" srcset="assets/solace/web/aerial-480.webp 480w, assets/solace/web/aerial-960.webp 960w" sizes="(max-width: 640px) 33vw, 31vw" width="1690" height="931" alt="Aerial view" loading="lazy" decoding="async" /></picture><span class="gnum">01 · Aerial</span></a>
       <a href="assets/solace/web/front-1690.webp" data-pswp-width="1690" data-pswp-height="931" data-pswp-srcset="assets/solace/web/front-480.webp 480w, assets/solace/web/front-960.webp 960w, assets/solace/web/front-1690.webp 1690w" data-label="Front"><picture><source type="image/avif" srcset="assets/solace/web/front-480.avif 480w, assets/solace/web/front-960.avif 960w" sizes="(max-width: 640px) 33vw, 31vw" /><img src="assets/solace/web/front-480.webp" srcset="assets/solace/web/front-480.webp 480w, assets/solace/web/front-960.webp 960w" sizes="(max-width: 640px) 33vw, 31vw" width="1690" height="931" alt="Front elevation" loading="lazy" decoding="async" /></picture><span class="gnum">02 · Front</span></a>
       <a href="assets/solace/web/side-1717.webp" data-pswp-width="1717" data-pswp-height="916" data-pswp-srcset="assets/solace/web/side-480.webp 480w, assets/solace/web/side-960.webp 960w, assets/solace/web/side-1717.webp 1717w" data-label="Side"><picture><source type="image/avif" srcset="assets/solace/web/side-480.avif 480w, assets/solace/web/side-960.avif 960w" sizes="(max-width: 640px) 33vw, 31vw" /><img src="assets/solace/web/side-480.webp" srcset="assets/solace/web/side-480.webp 480w, assets/solace/web/side-960.webp 960w" sizes="(max-width: 640px) 33vw, 31vw" width="1717" height="916" alt="Side view" loading="lazy" decoding="async" /></picture><span class="gnum">03 · Side</span></a>
@@ -215,9 +183,9 @@
     </div>
 
     <div class="spec">
-      <div class="spec-cell"><div class="spec-k">Location</div><div class="spec-v">Naranja, FL</div></div>
-      <div class="spec-cell"><div class="spec-k">Program</div><div class="spec-v">Affordable Mid-Rise</div></div>
-      <div class="spec-cell"><div class="spec-k">Scale</div><div class="spec-v">8 Stories</div></div>
+      <div class="spec-cell"><div class="spec-k">Units</div><div class="spec-v">335</div></div>
+      <div class="spec-cell"><div class="spec-k">Site</div><div class="spec-v">2.05 ac · 8 Stories</div></div>
+      <div class="spec-cell"><div class="spec-k">Total Dev. Cost</div><div class="spec-v">$138.6M</div></div>
       <div class="spec-cell"><div class="spec-k">Capital</div><div class="spec-v green">4% LIHTC</div></div>
     </div>
 
@@ -230,12 +198,10 @@
           <p>The capital stack is a <strong>4% LIHTC structure</strong>: ~$54M of tax-credit equity and a ~$33M soft-capital stack (FHFC SAIL, Naranja Lakes CRA, HOME, NHTF, SHIP) against a $138.6M total development cost.</p>
         </div>
         <div class="ov-aside reveal">
-          <div class="row"><span class="k">Residential Units</span><span class="v">335</span></div>
-          <div class="row"><span class="k">Avg Unit Size</span><span class="v">754 SF</span></div>
-          <div class="row"><span class="k">Site Area</span><span class="v">2.05 ac</span></div>
-          <div class="row"><span class="k">Parking</span><span class="v">401 stalls</span></div>
-          <div class="row"><span class="k">Total Dev. Cost</span><span class="v">$138.6M</span></div>
-          <div class="row"><span class="k">Cost / Unit</span><span class="v hot">$414K</span></div>
+          <div class="row"><span class="k">Team</span><span class="v">Neal Hamilton &amp; Jake Weiss</span></div>
+          <div class="row"><span class="k">Program</span><span class="v">MRED, University of Miami</span></div>
+          <div class="row"><span class="k">Massing Study</span><span class="v">TestFit</span></div>
+          <div class="row"><span class="k">Year</span><span class="v">2026</span></div>
         </div>
       </div>
     </section>
@@ -243,6 +209,18 @@
     <section class="sec" data-screen-label="numbers">
       <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> By the Numbers</div>
       <h2 class="sec-title reveal">Development Metrics</h2>
+
+      <div class="mgroup lead reveal">
+        <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Financial</div>
+        <div class="mgrid">
+          <div class="mcell"><div class="n">$138.6M</div><div class="k">TDC</div><div class="u">total dev. cost</div></div>
+          <div class="mcell"><div class="n">$304</div><div class="k">Cost / GSF</div><div class="u">all-in</div></div>
+          <div class="mcell"><div class="n">$414K</div><div class="k">Cost / Unit</div><div class="u">per door</div></div>
+          <div class="mcell"><div class="n">2.3%</div><div class="k">Yield on Cost</div><div class="u">NOI / TDC</div></div>
+          <div class="mcell"><div class="n hot">~$54M</div><div class="k">Tax-Credit Equity</div><div class="u">4% LIHTC</div></div>
+          <div class="mcell"><div class="n">~$33M</div><div class="k">Soft Capital</div><div class="u">SAIL · CRA · HOME</div></div>
+        </div>
+      </div>
 
       <div class="mgroup reveal">
         <div class="mgroup-h"><span class="sq" style="background:var(--ink)"></span> Architecture</div>
@@ -268,6 +246,28 @@
         </div>
       </div>
 
+    </section>
+
+    <section class="sec" data-screen-label="unit-mix">
+      <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> Unit Mix</div>
+      <h2 class="sec-title reveal">335 Units at 60% AMI</h2>
+      <!-- unit mix: one square per unit -->
+      <div class="mgroup unitdots reveal">
+        <div class="mgroup-h"><span class="sq" style="background:var(--orange)"></span> One square per unit <span class="mix-sub" style="margin-left:auto;font-weight:400;letter-spacing:0.08em;opacity:0.6">335 units</span></div>
+        <div class="ud-wrap">
+          <div class="ud" id="ud" role="img" aria-label="335 units: 125 one-bedroom, 162 two-bedroom and 48 three-bedroom"></div>
+          <div class="mix-legend ud-legend" id="udKeys">
+            <button type="button" data-t="1" aria-pressed="false" style="--c:var(--orange)"><i></i>One-Bedroom<em>125 · 37%</em></button>
+            <button type="button" data-t="2" aria-pressed="false" style="--c:var(--ink)"><i></i>Two-Bedroom<em>162 · 48%</em></button>
+            <button type="button" data-t="3" aria-pressed="false" style="--c:var(--green)"><i></i>Three-Bedroom<em>48 · 14%</em></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" data-screen-label="deal">
+      <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> The Deal</div>
+      <h2 class="sec-title reveal">Capital Stack</h2>
       <div class="mgroup mixband reveal">
         <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Sources of Funds <span class="mix-sub">% of $138.6M TDC</span></div>
         <div class="mixband-wrap">
@@ -292,40 +292,6 @@
           </div>
         </div>
       </div>
-
-      <div class="mgroup reveal">
-        <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Financial</div>
-        <div class="mgrid">
-          <div class="mcell"><div class="n">$138.6M</div><div class="k">TDC</div><div class="u">total dev. cost</div></div>
-          <div class="mcell"><div class="n">$304</div><div class="k">Cost / GSF</div><div class="u">all-in</div></div>
-          <div class="mcell"><div class="n">$414K</div><div class="k">Cost / Unit</div><div class="u">per door</div></div>
-          <div class="mcell"><div class="n">2.3%</div><div class="k">Yield on Cost</div><div class="u">NOI / TDC</div></div>
-          <div class="mcell"><div class="n hot">~$54M</div><div class="k">Tax-Credit Equity</div><div class="u">4% LIHTC</div></div>
-          <div class="mcell"><div class="n">~$33M</div><div class="k">Soft Capital</div><div class="u">SAIL · CRA · HOME</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-screen-label="unit-mix">
-      <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> Unit Mix</div>
-      <h2 class="sec-title reveal">335 Units at 60% AMI</h2>
-      <!-- unit mix: one square per unit -->
-      <div class="mgroup unitdots reveal">
-        <div class="mgroup-h"><span class="sq" style="background:var(--orange)"></span> One square per unit <span class="mix-sub" style="margin-left:auto;font-weight:400;letter-spacing:0.08em;opacity:0.6">335 units</span></div>
-        <div class="ud-wrap">
-          <div class="ud" id="ud" role="img" aria-label="335 units: 125 one-bedroom, 162 two-bedroom and 48 three-bedroom"></div>
-          <div class="mix-legend ud-legend" id="udKeys">
-            <button type="button" data-t="1" aria-pressed="false" style="--c:var(--orange)"><i></i>One-Bedroom<em>125 · 37%</em></button>
-            <button type="button" data-t="2" aria-pressed="false" style="--c:var(--ink)"><i></i>Two-Bedroom<em>162 · 48%</em></button>
-            <button type="button" data-t="3" aria-pressed="false" style="--c:var(--green)"><i></i>Three-Bedroom<em>48 · 14%</em></button>
-          </div>
-        </div>
-      </div>
-      <div class="uw reveal">
-        <div class="uw-cell"><div class="uw-use">One-Bedroom</div><div class="uw-rent">37%<span> · 125 units</span></div><div class="uw-note">Compact units for singles and couples.</div></div>
-        <div class="uw-cell"><div class="uw-use">Two-Bedroom</div><div class="uw-rent">48%<span> · 162 units</span></div><div class="uw-note">The plurality of the program — small families.</div></div>
-        <div class="uw-cell"><div class="uw-use">Three-Bedroom</div><div class="uw-rent">14%<span> · 48 units</span></div><div class="uw-note">Larger family units, all at 60% AMI.</div></div>
-      </div>
     </section>
 
     <div class="cta">
@@ -334,10 +300,6 @@
         <a class="btn ghost" href="sunnyvale-mixed-use.html"><span class="arr">&larr;</span> Previous: Sunnyvale</a>
         <a class="btn" href="mirador-manor.html">Next: Mirador <span class="arr">&rarr;</span></a>
       </div>
-    </div>
-
-    <div class="sec" style="border-bottom:none; padding:18px 28px;">
-      <div class="eyebrow" style="opacity:1; color:#1f1d18; line-height:1.7; font-size:10px;">With Neal Hamilton &amp; Jake Weiss · MRED, University of Miami</div>
     </div>
 
   </div>

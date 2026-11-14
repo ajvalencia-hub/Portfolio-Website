@@ -48,7 +48,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" />
-<link rel="stylesheet" href="assets/project.css?v=1" />
+<link rel="stylesheet" href="assets/project.css?v=2" />
 <style>
   .frame { position: relative; }
 
@@ -83,29 +83,8 @@
   }
   .mcell .n { font-family: var(--font-display); font-size: clamp(17px, 1.9vw, 24px); line-height: 1; }
 
-  /* Program-mix band */
-  .mixband .mix-sub { margin-left: auto; font-weight: 400; letter-spacing: 0.08em; opacity: 0.6; }
-  .mixband-wrap { border-top: 1px solid var(--line); padding-top: 26px; }
-  .mixbar { display: flex; width: 100%; height: 62px; border: 1px solid var(--ink); overflow: hidden; }
-  .mix-seg { position: relative; flex: 0 0 var(--w); height: 100%; border-right: 2px solid var(--cream); overflow: hidden; }
-  .mix-seg:last-child { border-right: none; }
-  .mix-fill { position: absolute; inset: 0; transform-origin: left; }
-  .mix-seg.res .mix-fill { background: var(--ink); }
-  .mix-seg.off .mix-fill { background: var(--orange); }
-  .mix-seg.ret .mix-fill { background: var(--green); }
-  .js .mix-fill { transform: scaleX(0); transition: transform 1000ms cubic-bezier(0.22,1,0.36,1); }
-  .js .reveal.in .mix-fill { transform: scaleX(1); }
-  .mix-seg.off .mix-fill { transition-delay: 120ms; } .mix-seg.ret .mix-fill { transition-delay: 240ms; }
-  .mix-label { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); z-index: 1; pointer-events: none; }
-  .js .mix-label { opacity: 0; transition: opacity 500ms ease; } .js .reveal.in .mix-label { opacity: 1; transition-delay: 520ms; }
-  .mix-name { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); }
-  .mix-pct { display: block; margin-top: 4px; font-family: var(--font-display); font-size: clamp(15px, 1.7vw, 21px); line-height: 1; color: var(--cream); }
-  .mix-seg.off .mix-name, .mix-seg.off .mix-pct { color: var(--ink); }
+  /* Program-mix band (its rules are in project.css): the retail segment is too narrow for a label */
   .mix-seg.ret .mix-label { display: none; }
-  .mix-legend { display: flex; flex-wrap: wrap; gap: 9px 28px; margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .mix-legend span { display: inline-flex; align-items: center; gap: 8px; }
-  .mix-legend i { width: 9px; height: 9px; flex: none; }
-  .mix-legend em { font-style: normal; font-weight: 400; opacity: 0.55; letter-spacing: 0.04em; margin-left: 5px; }
 
   /* UNDERWRITING / market */
   .uw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; border-top: 1px solid var(--line); padding-top: 30px; }
@@ -113,6 +92,8 @@
   .uw-use { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); }
   .uw-rent { font-family: var(--font-display); font-size: 30px; margin: 9px 0 4px; } .uw-rent span { font-size: 13px; opacity: 0.6; }
   .uw-note { font-size: 13px; line-height: 1.45; opacity: 0.72; }
+  .deal-h { display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 6px; }
+  .deal-h .sq { width: 8px; height: 8px; flex: none; }
 
   /* darken secondary text to ink */
   .crumb .cur, .crumb .sep, .spec-k, .ov-aside .k, .mcell .k, .mcell .u,
@@ -188,7 +169,7 @@
         <div class="mhero-eyebrow eyebrow rise d1">Downtown Sunnyvale, CA · Mixed-Use Infill · 2026</div>
         <h1 class="mhero-name rise d2">Sunnyvale<br />Mixed-Use</h1>
         <div class="mhero-foot">
-          <p class="mhero-loc rise d3">S Murphy Ave &amp; W McKinley Ave — a 3.85-acre transit-adjacent block two minutes from the Caltrain station, modeled against real zoning and South Bay cost basis.</p>
+          <p class="mhero-loc rise d3">S Murphy Ave &amp; W McKinley Ave — 531 units over office and grade retail on a 3.85-acre transit-adjacent block two minutes from the Caltrain station, modeled against real zoning and South Bay cost basis.</p>
           <button class="mhero-chip" data-model="assets/models/sunnyvale.glb" data-title="Sunnyvale Mixed-Use" data-eyebrow="Downtown Sunnyvale, CA · Mixed-Use Infill" type="button" aria-label="Open interactive 3D massing"><span class="play">&#9654;</span> 3D Massing</button>
         </div>
       </div>
@@ -196,7 +177,6 @@
 
     <!-- THUMBNAIL INDEX -->
     <nav class="tix-rail" id="gallery" aria-label="Project renders">
-      <div class="tix-count" aria-hidden="true"><b id="tixNum">01</b> / 05</div>
       <a class="on" aria-current="true" href="assets/sunnyvale/web/aerial-1536.webp" data-pswp-width="1536" data-pswp-height="1024" data-pswp-srcset="assets/sunnyvale/web/aerial-480.webp 480w, assets/sunnyvale/web/aerial-960.webp 960w, assets/sunnyvale/web/aerial-1536.webp 1536w" data-label="Aerial"><picture><source type="image/avif" srcset="assets/sunnyvale/web/aerial-480.avif 480w, assets/sunnyvale/web/aerial-960.avif 960w" sizes="(max-width: 640px) 20vw, 18vw" /><img src="assets/sunnyvale/web/aerial-480.webp" srcset="assets/sunnyvale/web/aerial-480.webp 480w, assets/sunnyvale/web/aerial-960.webp 960w" sizes="(max-width: 640px) 20vw, 18vw" width="1536" height="1024" alt="Aerial view" loading="lazy" decoding="async" /></picture><span class="gnum">01 · Aerial</span></a>
       <a href="assets/sunnyvale/web/courtyard-1535.webp" data-pswp-width="1535" data-pswp-height="1024" data-pswp-srcset="assets/sunnyvale/web/courtyard-480.webp 480w, assets/sunnyvale/web/courtyard-960.webp 960w, assets/sunnyvale/web/courtyard-1535.webp 1535w" data-label="Pool Deck"><picture><source type="image/avif" srcset="assets/sunnyvale/web/courtyard-480.avif 480w, assets/sunnyvale/web/courtyard-960.avif 960w" sizes="(max-width: 640px) 20vw, 18vw" /><img src="assets/sunnyvale/web/courtyard-480.webp" srcset="assets/sunnyvale/web/courtyard-480.webp 480w, assets/sunnyvale/web/courtyard-960.webp 960w" sizes="(max-width: 640px) 20vw, 18vw" width="1535" height="1024" alt="Courtyard pool" loading="lazy" decoding="async" /></picture><span class="gnum">02 · Pool Deck</span></a>
       <a href="assets/sunnyvale/web/courtyard2-1535.webp" data-pswp-width="1535" data-pswp-height="1024" data-pswp-srcset="assets/sunnyvale/web/courtyard2-480.webp 480w, assets/sunnyvale/web/courtyard2-960.webp 960w, assets/sunnyvale/web/courtyard2-1535.webp 1535w" data-label="Commons"><picture><source type="image/avif" srcset="assets/sunnyvale/web/courtyard2-480.avif 480w, assets/sunnyvale/web/courtyard2-960.avif 960w" sizes="(max-width: 640px) 20vw, 18vw" /><img src="assets/sunnyvale/web/courtyard2-480.webp" srcset="assets/sunnyvale/web/courtyard2-480.webp 480w, assets/sunnyvale/web/courtyard2-960.webp 960w" sizes="(max-width: 640px) 20vw, 18vw" width="1535" height="1024" alt="Courtyard commons" loading="lazy" decoding="async" /></picture><span class="gnum">03 · Commons</span></a>
@@ -206,9 +186,9 @@
     </div>
 
     <div class="spec">
-      <div class="spec-cell"><div class="spec-k">Location</div><div class="spec-v">Sunnyvale, CA</div></div>
-      <div class="spec-cell"><div class="spec-k">Program</div><div class="spec-v">Mixed-Use Infill</div></div>
-      <div class="spec-cell"><div class="spec-k">Scale</div><div class="spec-v">9 Stories</div></div>
+      <div class="spec-cell"><div class="spec-k">Units</div><div class="spec-v">531</div></div>
+      <div class="spec-cell"><div class="spec-k">Site</div><div class="spec-v">3.85 ac · 9 Stories</div></div>
+      <div class="spec-cell"><div class="spec-k">Total Dev. Cost</div><div class="spec-v">$556M</div></div>
       <div class="spec-cell"><div class="spec-k">Return</div><div class="spec-v green">12.6% IRR</div></div>
     </div>
 
@@ -221,12 +201,11 @@
           <p>Cost basis benchmarks the South Bay podium-over-subgrade type (hard costs ~$580/GSF, TDC ~$759/GSF) against Class-A Sunnyvale rents to test whether the program <strong style="color:#1f1d18">pencils</strong>.</p>
         </div>
         <div class="ov-aside reveal">
-          <div class="row"><span class="k">Residential Units</span><span class="v">531</span></div>
-          <div class="row"><span class="k">Avg Unit Size</span><span class="v">1,048 SF</span></div>
-          <div class="row"><span class="k">Site Area</span><span class="v">3.85 ac</span></div>
-          <div class="row"><span class="k">Parking</span><span class="v">1,601 stalls</span></div>
-          <div class="row"><span class="k">Total Dev. Cost</span><span class="v">$556M</span></div>
-          <div class="row"><span class="k">Projected IRR</span><span class="v hot">12.6%</span></div>
+          <div class="row"><span class="k">Location</span><span class="v">Downtown Sunnyvale, CA</span></div>
+          <div class="row"><span class="k">Type</span><span class="v">Mixed-Use Infill</span></div>
+          <div class="row"><span class="k">Scope</span><span class="v">Massing, feasibility &amp; underwriting</span></div>
+          <div class="row"><span class="k">Massing Study</span><span class="v">TestFit</span></div>
+          <div class="row"><span class="k">Year</span><span class="v">2026</span></div>
         </div>
       </div>
     </section>
@@ -235,11 +214,23 @@
       <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> By the Numbers</div>
       <h2 class="sec-title reveal">Development Metrics</h2>
 
+      <div class="mgroup lead reveal">
+        <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Financial</div>
+        <div class="mgrid">
+          <div class="mcell"><div class="n">$556M</div><div class="k">TDC</div><div class="u">total dev. cost</div></div>
+          <div class="mcell"><div class="n">$759</div><div class="k">Cost / GSF</div><div class="u">all-in</div></div>
+          <div class="mcell"><div class="n">$1.05M</div><div class="k">Cost / Unit</div><div class="u">per door</div></div>
+          <div class="mcell"><div class="n">5.0%</div><div class="k">Yield on Cost</div><div class="u">stabilized</div></div>
+          <div class="mcell"><div class="n hot">12.6%</div><div class="k">Projected IRR</div><div class="u">levered</div></div>
+          <div class="mcell"><div class="n">~$580</div><div class="k">Hard Cost / GSF</div><div class="u">construction</div></div>
+        </div>
+      </div>
+
       <div class="mgroup reveal">
         <div class="mgroup-h"><span class="sq" style="background:var(--ink)"></span> Architecture</div>
         <div class="mgrid">
           <div class="mcell"><div class="n">167,706</div><div class="k">Site Area</div><div class="u">SF · 3.85 ac</div></div>
-          <div class="mcell"><div class="n">~733K</div><div class="k">GFA</div><div class="u">SF gross · 4.37 FAR</div></div>
+          <div class="mcell"><div class="n">~733K</div><div class="k">GFA</div><div class="u">SF gross</div></div>
           <div class="mcell"><div class="n">4.37</div><div class="k">FAR</div><div class="u">built</div></div>
           <div class="mcell"><div class="n">100</div><div class="k">Height</div><div class="u">FT · 9 stories</div></div>
           <div class="mcell"><div class="n">48%</div><div class="k">Coverage</div><div class="u">building</div></div>
@@ -284,22 +275,12 @@
         </div>
       </div>
 
-      <div class="mgroup reveal">
-        <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Financial</div>
-        <div class="mgrid">
-          <div class="mcell"><div class="n">$556M</div><div class="k">TDC</div><div class="u">total dev. cost</div></div>
-          <div class="mcell"><div class="n">$759</div><div class="k">Cost / GSF</div><div class="u">all-in</div></div>
-          <div class="mcell"><div class="n">$1.05M</div><div class="k">Cost / Unit</div><div class="u">per door</div></div>
-          <div class="mcell"><div class="n">5.0%</div><div class="k">Yield on Cost</div><div class="u">stabilized</div></div>
-          <div class="mcell"><div class="n hot">12.6%</div><div class="k">Projected IRR</div><div class="u">levered</div></div>
-          <div class="mcell"><div class="n">~$580</div><div class="k">Hard Cost / GSF</div><div class="u">construction</div></div>
-        </div>
-      </div>
     </section>
 
-    <section class="sec" data-screen-label="underwriting">
-      <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> Underwriting</div>
-      <h2 class="sec-title reveal">Class-A Rent Assumptions</h2>
+    <section class="sec" data-screen-label="deal">
+      <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> The Deal</div>
+      <h2 class="sec-title reveal">Underwriting Assumptions</h2>
+      <div class="deal-h reveal"><span class="sq" style="background:var(--orange)"></span> Class-A rents</div>
       <div class="uw reveal">
         <div class="uw-cell"><div class="uw-use">Residential</div><div class="uw-rent">$4.75<span> /SF/mo</span></div><div class="uw-note">Class-A Sunnyvale / San José submarket multifamily.</div></div>
         <div class="uw-cell"><div class="uw-use">Office</div><div class="uw-rent">$5.50<span> /SF/mo</span></div><div class="uw-note">Silicon Valley Class-A office, transit-adjacent premium.</div></div>

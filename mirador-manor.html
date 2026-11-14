@@ -48,7 +48,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&display=swap" />
-<link rel="stylesheet" href="assets/project.css?v=1" />
+<link rel="stylesheet" href="assets/project.css?v=2" />
 <style>
   .frame { background: transparent; position: relative; }
   .div-b { border-bottom: 3px solid var(--ink); }
@@ -99,27 +99,16 @@
   .gal-cap .s { font-size: 11px; opacity: 0.7; margin-top: 4px; line-height: 1.4; }
 
   /* CAPITAL STACK */
-  .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .stack-bar { display: flex; flex-direction: column; gap: 10px; }
-  .srow { }
-  .srow-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 5px; }
-  .srow-lbl { font-size: 12px; font-weight: 700; }
-  .srow-val { font-family: var(--font-display); font-size: 15px; }
-  .srow-track { height: 22px; border: 1px solid var(--ink); background: var(--cream); }
-  .srow-fill { height: 100%; }
-  .srow-fill.equity { background: var(--orange); }
-  .srow-fill.debt { background: var(--ink); }
-  .srow-fill.soft { background: var(--green); }
-  .srow-sub { font-size: 12px; opacity: 0.66; margin-top: 5px; line-height: 1.4; }
   .uses { border: none; background: transparent; padding: 0; }
   .uses p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; }
   .uses p:last-child { margin-bottom: 0; }
   .uses strong { color: var(--orange); }
+  .deal-notes { margin-top: 34px; max-width: 820px; }
   .leed { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; border: none; color: var(--green); padding: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 
   /* darken secondary text to ink */
   .crumb .cur, .crumb .sep, .spec-k, .ov-aside .k, .mcell .k, .mcell .u,
-  .gal-cap .s, .srow-sub, .pm-mini .k, .foot-tag, .foot-h, .foot-bar, .foot-bar .sep { opacity: 1; }
+  .gal-cap .s, .pm-mini .k, .foot-tag, .foot-h, .foot-bar, .foot-bar .sep { opacity: 1; }
 
   /* reading text — Switzer (Fontshare); labels/HUD/stats stay mono */
   .ov-text p, .mhero-loc, .dhero-loc, .uses p { font-family: var(--font-text); letter-spacing: 0; }
@@ -141,7 +130,7 @@
     .spec-cell:nth-child(2n) { border-right: none; }
     .spec-cell:nth-child(-n+2) { border-bottom: 3px solid var(--ink); }
     .mgrid { grid-template-columns: repeat(3, 1fr); }
-    .overview, .pm, .stack { grid-template-columns: 1fr; }
+    .overview, .pm { grid-template-columns: 1fr; }
     .pm-left { border-right: none; border-bottom: 3px solid var(--ink); }
     .gal { grid-template-columns: 1fr; }
     .gal-item { border-right: none; border-bottom: 3px solid var(--ink); }
@@ -155,6 +144,15 @@
 
     .foot-main { grid-template-columns: 1fr; }
 
+  }
+
+  /* the one-line thesis under the name */
+  .dhero-thesis { margin: 16px 0 0; max-width: 700px; font-family: var(--font-text); font-weight: 500; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.35; letter-spacing: -0.005em; color: #f3efe3; text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
+  /* on narrow screens each community image sits beside its caption */
+  @media (max-width: 880px) {
+    .gal-item { display: grid; grid-template-columns: 38% 1fr; align-items: stretch; }
+    .gal-item img { height: 100%; min-height: 128px; max-height: 150px; }
+    .gal-cap { border-top: none; border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
   }
 </style>
 <link rel="stylesheet" href="assets/concrete-background.css">
@@ -210,15 +208,15 @@
       <button class="tix-open" id="tixOpen" type="button" aria-label="Open this render full size"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7 1h4v4M5 11H1V7M11 1 7 5M1 11l4-4" stroke="currentColor" stroke-width="1.6"/></svg>Full size</button>
 
       <div class="dhero-body">
-        <div class="dhero-eyebrow eyebrow rise d1">RED 660 Capstone · Workforce Mixed-Use · 2026</div>
+        <div class="dhero-eyebrow eyebrow rise d1">Allapattah, Miami · Workforce Mixed-Use · 2026</div>
         <h1 class="dhero-name rise d2">Mirador<br />Manor</h1>
+        <p class="dhero-thesis rise d3">A LEED Gold path that unlocks both the FHFC 2026 RFA and the City of Miami density bonus.</p>
         <p class="dhero-loc rise d3">1799 NW 28th St, Allapattah, Miami — a 126-unit workforce community on a USPS assemblage fronting Juan Pablo Duarte Park, in a confirmed Opportunity Zone and qualified census tract.</p>
       </div>
     </section>
 
     <!-- THUMBNAIL INDEX -->
     <nav class="tix-rail" id="gallery" aria-label="Project renders">
-      <div class="tix-count" aria-hidden="true"><b id="tixNum">01</b> / 05</div>
       <a class="on" aria-current="true" href="assets/mirador/web/hero-aerial-1650.webp" data-pswp-width="1650" data-pswp-height="953" data-pswp-srcset="assets/mirador/web/hero-aerial-480.webp 480w, assets/mirador/web/hero-aerial-960.webp 960w, assets/mirador/web/hero-aerial-1650.webp 1650w" data-label="Aerial"><picture><source type="image/avif" srcset="assets/mirador/web/hero-aerial-480.avif 480w, assets/mirador/web/hero-aerial-960.avif 960w" sizes="(max-width: 640px) 20vw, 18vw" /><img src="assets/mirador/web/hero-aerial-480.webp" srcset="assets/mirador/web/hero-aerial-480.webp 480w, assets/mirador/web/hero-aerial-960.webp 960w" sizes="(max-width: 640px) 20vw, 18vw" width="1650" height="953" alt="Aerial render" loading="lazy" decoding="async" /></picture><span class="gnum">01 · Aerial</span></a>
       <a href="assets/mirador/web/hero-street-1578.webp" data-pswp-width="1578" data-pswp-height="997" data-pswp-srcset="assets/mirador/web/hero-street-480.webp 480w, assets/mirador/web/hero-street-960.webp 960w, assets/mirador/web/hero-street-1578.webp 1578w" data-label="Street"><picture><source type="image/avif" srcset="assets/mirador/web/hero-street-480.avif 480w, assets/mirador/web/hero-street-960.avif 960w" sizes="(max-width: 640px) 20vw, 18vw" /><img src="assets/mirador/web/hero-street-480.webp" srcset="assets/mirador/web/hero-street-480.webp 480w, assets/mirador/web/hero-street-960.webp 960w" sizes="(max-width: 640px) 20vw, 18vw" width="1578" height="997" alt="Street render" loading="lazy" decoding="async" /></picture><span class="gnum">02 · Street</span></a>
       <a href="assets/mirador/web/hero-1536.webp" data-pswp-width="1536" data-pswp-height="1024" data-pswp-srcset="assets/mirador/web/hero-480.webp 480w, assets/mirador/web/hero-960.webp 960w, assets/mirador/web/hero-1536.webp 1536w" data-label="Frontage"><picture><source type="image/avif" srcset="assets/mirador/web/hero-480.avif 480w, assets/mirador/web/hero-960.avif 960w" sizes="(max-width: 640px) 20vw, 18vw" /><img src="assets/mirador/web/hero-480.webp" srcset="assets/mirador/web/hero-480.webp 480w, assets/mirador/web/hero-960.webp 960w" sizes="(max-width: 640px) 20vw, 18vw" width="1536" height="1024" alt="Park frontage" loading="lazy" decoding="async" /></picture><span class="gnum">03 · Frontage</span></a>
@@ -229,10 +227,10 @@
 
     <!-- SPEC BAR -->
     <div class="spec">
-      <div class="spec-cell"><div class="spec-k">Location</div><div class="spec-v">Allapattah, Miami</div></div>
-      <div class="spec-cell"><div class="spec-k">Program</div><div class="spec-v">Workforce Mixed-Use</div></div>
-      <div class="spec-cell"><div class="spec-k">Capital</div><div class="spec-v">4% LIHTC</div></div>
-      <div class="spec-cell"><div class="spec-k">Target</div><div class="spec-v green">LEED Gold</div></div>
+      <div class="spec-cell"><div class="spec-k">Units</div><div class="spec-v">126</div></div>
+      <div class="spec-cell"><div class="spec-k">Site</div><div class="spec-v">1.55 ac · 8 Stories</div></div>
+      <div class="spec-cell"><div class="spec-k">Total Dev. Cost</div><div class="spec-v">$49.9M</div></div>
+      <div class="spec-cell"><div class="spec-k">Return</div><div class="spec-v green">12.55% IRR</div></div>
     </div>
 
     <!-- OVERVIEW -->
@@ -245,12 +243,11 @@
           <p>The design targets <strong>LEED Gold</strong> (68 anticipated points) — the threshold the FHFC 2026 RFA and the City of Miami density bonus both hinge on — and returns a <strong>12.55% IRR</strong> across a 14-year hold to the 2043 refinance.</p>
         </div>
         <div class="ov-aside reveal">
-          <div class="row"><span class="k">Total Units</span><span class="v">126</span></div>
-          <div class="row"><span class="k">Affordability</span><span class="v">60% AMI avg</span></div>
-          <div class="row"><span class="k">Site Area</span><span class="v">1.55 ac</span></div>
-          <div class="row"><span class="k">Stories</span><span class="v">8 + rooftop</span></div>
-          <div class="row"><span class="k">Total Dev. Cost</span><span class="v">$49.9M</span></div>
-          <div class="row"><span class="k">Equity IRR</span><span class="v hot">12.55%</span></div>
+          <div class="row"><span class="k">Course</span><span class="v">RED 660 Capstone</span></div>
+          <div class="row"><span class="k">Team</span><span class="v">Diego Horta, Jack Johansson, Neal Hamilton, Wesley Millet &amp; Gabriel Cabrera</span></div>
+          <div class="row"><span class="k">Sustainable Construction</span><span class="v">Anas Abdulkarim, Laura Fernandez &amp; Sebastian Torres</span></div>
+          <div class="row"><span class="k">Program</span><span class="v">MRED, University of Miami</span></div>
+          <div class="row"><span class="k">Year</span><span class="v">2026</span></div>
         </div>
       </div>
     </section>
@@ -259,6 +256,18 @@
     <section class="sec" data-screen-label="numbers">
       <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> By the Numbers</div>
       <h2 class="sec-title reveal">Development Metrics</h2>
+
+      <div class="mgroup lead reveal">
+        <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Financial</div>
+        <div class="mgrid">
+          <div class="mcell"><div class="n">$49.9M</div><div class="k">TDC</div><div class="u">total dev. cost</div></div>
+          <div class="mcell"><div class="n">$394</div><div class="k">Cost / GSF</div><div class="u">all-in</div></div>
+          <div class="mcell"><div class="n">$396K</div><div class="k">Cost / Unit</div><div class="u">per door</div></div>
+          <div class="mcell"><div class="n">3.1%</div><div class="k">Yield on Cost</div><div class="u">stabilized</div></div>
+          <div class="mcell"><div class="n hot">12.55%</div><div class="k">Equity IRR</div><div class="u">14-yr hold</div></div>
+          <div class="mcell"><div class="n">68</div><div class="k">LEED Pts</div><div class="u">Gold path</div></div>
+        </div>
+      </div>
 
       <div class="mgroup reveal">
         <div class="mgroup-h"><span class="sq" style="background:var(--ink)"></span> Architecture</div>
@@ -284,17 +293,6 @@
         </div>
       </div>
 
-      <div class="mgroup reveal">
-        <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Financial</div>
-        <div class="mgrid">
-          <div class="mcell"><div class="n">$49.9M</div><div class="k">TDC</div><div class="u">total dev. cost</div></div>
-          <div class="mcell"><div class="n">$394</div><div class="k">Cost / GSF</div><div class="u">all-in</div></div>
-          <div class="mcell"><div class="n">$396K</div><div class="k">Cost / Unit</div><div class="u">per door</div></div>
-          <div class="mcell"><div class="n">3.1%</div><div class="k">Yield on Cost</div><div class="u">stabilized</div></div>
-          <div class="mcell"><div class="n hot">12.55%</div><div class="k">Equity IRR</div><div class="u">14-yr hold</div></div>
-          <div class="mcell"><div class="n">68</div><div class="k">LEED Pts</div><div class="u">Gold path</div></div>
-        </div>
-      </div>
     </section>
 
     <!-- COMMUNITY GALLERY -->
@@ -321,19 +319,26 @@
     <section class="sec" data-screen-label="capital">
       <div class="sec-eyebrow eyebrow reveal"><span class="sq"></span> The Deal</div>
       <h2 class="sec-title reveal">Capital Stack &amp; Returns</h2>
-      <div class="stack reveal">
-        <div class="stack-bar">
-          <div class="srow">
-            <div class="srow-top"><span class="srow-lbl">Federal Tax-Credit Equity</span><span class="srow-val">~$18.1M</span></div>
-            <div class="srow-track"><div class="srow-fill equity" style="width:36%"></div></div>
-            <div class="srow-sub">4% LIHTC equity syndicated to the limited partner.</div>
+      <div class="mgroup mixband reveal">
+        <div class="mgroup-h"><span class="sq" style="background:var(--green)"></span> Sources of Funds <span class="mix-sub">~$49.9M total development cost</span></div>
+        <div class="mixband-wrap">
+          <div class="mixbar">
+            <div class="mix-seg off" style="--w:36.3%">
+              <div class="mix-fill"></div>
+              <div class="mix-label"><span class="mix-name">LIHTC Equity</span><span class="mix-pct">~$18.1M</span></div>
+            </div>
+            <div class="mix-seg res" style="--w:63.7%">
+              <div class="mix-fill"></div>
+              <div class="mix-label"><span class="mix-name">Loan + Soft Capital</span><span class="mix-pct">~$31.8M</span></div>
+            </div>
           </div>
-          <div class="srow">
-            <div class="srow-top"><span class="srow-lbl">Permanent Loan + Soft Capital</span><span class="srow-val">~$31.8M</span></div>
-            <div class="srow-track"><div class="srow-fill debt" style="width:64%"></div></div>
-            <div class="srow-sub">Permanent debt, FHFC SAIL, and self-sourced equity completing the ~$49.9M stack.</div>
+          <div class="mix-legend">
+            <span><i style="background:var(--orange)"></i>Federal Tax-Credit Equity<em>~$18.1M · 4% LIHTC equity syndicated to the limited partner</em></span>
+            <span><i style="background:var(--ink)"></i>Permanent Loan + Soft Capital<em>~$31.8M · permanent debt, FHFC SAIL and self-sourced equity</em></span>
           </div>
         </div>
+      </div>
+      <div class="deal-notes reveal">
         <div class="uses">
           <p>Returns come from the <strong>self-sourced equity position</strong>, not a market yield — a <strong>12.55% IRR</strong> across a 14-year hold to the 2043 refinance, at a <strong>3.1% stabilized yield on cost</strong>.</p>
           <p>The program is positioned to deliver attainable family housing in a HUD-qualified census tract within an Opportunity Zone — where the LEED Gold path unlocks both the FHFC 2026 RFA and the City of Miami density bonus.</p>
@@ -349,11 +354,6 @@
         <a class="btn ghost" href="solace-commons.html"><span class="arr">&larr;</span> Previous: Solace Commons</a>
         <a class="btn" href="sunnyvale-mixed-use.html">Next: Sunnyvale <span class="arr">&rarr;</span></a>
       </div>
-    </div>
-
-    <!-- CREDIT -->
-    <div class="sec" style="padding:24px 56px; border-bottom:none;">
-      <div class="eyebrow" style="opacity:1; color:#1f1d18; line-height:1.7; font-size:10px;">RED 660 Capstone · with Diego Horta, Jack Johansson, Neal Hamilton, Wesley Millet &amp; Gabriel Cabrera · sustainable construction by Anas Abdulkarim, Laura Fernandez &amp; Sebastian Torres · MRED, University of Miami</div>
     </div>
 
     <!-- FOOTER -->
