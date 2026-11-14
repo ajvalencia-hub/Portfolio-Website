@@ -72,7 +72,7 @@
   .skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--cream); padding: 12px 18px; font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; transition: top 160ms ease; }
   .skip-link:focus { top: 12px; }
   .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
-  .accent { color: var(--orange-text); } .green { color: var(--green); }
+  .accent { color: var(--orange); } .green { color: var(--green); }
 
   header.top { position: sticky; top: 0; z-index: 40; border-bottom: 2px solid var(--ink); box-shadow: 0 10px 22px -6px rgba(31,29,24,0.28); }
   .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 56px; max-width: 1480px; margin: 0 auto; }
@@ -82,8 +82,8 @@
   .top-name { font-size: 15px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1; margin-right: -0.22em; display: block; }
   .top-nav { display: flex; gap: 34px; }
   .top-nav a { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); transition: color 140ms ease; }
-  .top-nav a:hover { color: var(--orange-text); }
-  .nav-contact { color: var(--orange-text) !important; }
+  .top-nav a:hover { color: var(--orange); }
+  .nav-contact { color: var(--orange) !important; }
   .nav-toggle { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border: 2px solid var(--ink); background: var(--cream); cursor: pointer; padding: 0; flex: none; }
   .nav-toggle .bars { position: relative; width: 20px; height: 14px; }
   .nav-toggle .bars span { position: absolute; left: 0; right: 0; height: 2px; background: var(--ink); transition: transform 220ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease, top 220ms cubic-bezier(0.22,1,0.36,1); }
@@ -97,8 +97,8 @@
     border-bottom: 2px solid var(--ink); box-shadow: 0 14px 24px -8px rgba(31,29,24,0.3); }
   .mobile-nav.open { display: flex; }
   .mobile-nav a { padding: 17px 22px; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); border-top: 1px solid var(--line); transition: color 140ms ease, background 140ms ease; }
-  .mobile-nav a:hover, .mobile-nav a:active { color: var(--orange-text); background: rgba(244,115,33,0.06); }
-  .mobile-nav a.nav-contact { color: var(--orange-text) !important; }
+  .mobile-nav a:hover, .mobile-nav a:active { color: var(--orange); background: rgba(244,115,33,0.06); }
+  .mobile-nav a.nav-contact { color: var(--orange) !important; }
   @media (max-width: 720px) { .top-nav { display: none; } .nav-toggle { display: inline-flex; } }
   @media (max-width: 640px) { .top-in { padding: 14px 22px; } .top-nav { gap: 20px; } }
 
@@ -145,7 +145,7 @@
   .field { display: flex; flex-direction: column; gap: 9px; }
   .field.full { grid-column: 1 / -1; }
   .field label { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
-  .field label .req { color: var(--orange-text); margin-left: 3px; }
+  .field label .req { color: var(--orange); margin-left: 3px; }
   .field label .opt { color: rgba(31,29,24,0.5); font-weight: 400; margin-left: 6px; }
   .field input, .field textarea { font-family: var(--font-mono); font-size: 14px; color: var(--ink); background: #efeade; border: 2px solid var(--ink); padding: 15px 16px; outline: none; transition: border-color 140ms ease, background 140ms ease; width: 100%; }
   .field input::placeholder, .field textarea::placeholder { color: rgba(31,29,24,0.42); }
@@ -158,7 +158,7 @@
   .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
   .btn-row .send-btn { margin-top: 0; }
   .li-btn { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); background: transparent; border: 2px solid var(--ink); padding: 16px 26px; transition: transform 120ms ease, box-shadow 120ms ease, color 160ms ease; }
-  .li-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 rgba(31,29,24,0.45); color: var(--orange-text); }
+  .li-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 rgba(31,29,24,0.45); color: var(--orange); }
   .li-btn .arr { display: block; height: 0.72em; width: auto; flex: none; transition: transform 280ms cubic-bezier(0.22,1,0.36,1); }
   .li-btn:hover .arr { transform: translate(3px,-3px); }
   .form-note { margin-top: 22px; font-size: 11.5px; line-height: 1.5; color: rgba(31,29,24,0.6); max-width: 560px; }
@@ -175,14 +175,14 @@
   .foot { border-top: 2px solid var(--ink); }
   .foot-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 32px 56px; max-width: 1480px; margin: 0 auto; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
   .foot-in a { display: inline-flex; align-items: center; gap: 9px; line-height: 1; }
-  .foot-in a:hover { color: var(--orange-text); }
+  .foot-in a:hover { color: var(--orange); }
   .foot-in a .arr { display: block; height: 0.95em; width: auto; flex: none; transition: transform 200ms cubic-bezier(0.22,1,0.36,1); }
   .foot-in a:hover .arr { transform: translateY(-3px); }
   .foot-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 28px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.78; }
   .foot-bar .sep { opacity: 0.5; }
   /* darken secondary text to ink */
   .foot-bar { opacity: 1; }
-  .foot-bar a:hover { color: var(--orange-text); }
+  .foot-bar a:hover { color: var(--orange); }
   .foot-bar .right { margin-left: auto; display: flex; gap: 16px; }
 
   /* reading text — Switzer (Fontshare); labels/HUD/stats stay mono */
@@ -224,10 +224,6 @@
   }
   @media (max-width: 540px) { main { padding: 8px; } .chero { padding: 44px 18px 30px; } .foot-bar { padding-left: 18px; padding-right: 18px; } }
 
-  /* Orange as text. The brand orange is 2.2:1 on the concrete page, too faint for small type, so
-     text set in orange on the page uses --orange-text, the same hue darkened to pass 4.5:1.
-     Markers, rules, fills and anything on an ink background keep the brand orange. */
-  :root { --orange-text: #9e4207; }
   /* tap targets: these links are a single line of small type, so their hit area is padded out
      to 44px or more; the matching negative margin keeps the layout exactly where it was */
   .top-nav a { padding: 14px 0; margin: -14px 0; }
