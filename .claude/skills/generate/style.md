@@ -26,7 +26,7 @@ Source of truth for tokens and voice: `docs/design-system-reference.md`. Type ha
 |---|---|---|
 | Sunnyvale Mixed-Use | `assets/sunnyvale/` aerial, street, street2, courtyard, courtyard2 | ~1536×1024 (3:2) |
 | Solace Commons | `assets/solace/` aerial, front, side | ~1690×931 (16:9-ish) |
-| Mirador Manor | `assets/mirador/` hero, hero-aerial, hero-street, hero-back, hero-back2, rooftop-hi, render-aerial, render-street, card-aerial, clinic, learning | mixed, mostly ~1.5:1 |
+| Mirador Manor | `assets/mirador/` hero, hero-aerial, hero-street, hero-back, hero-back2, rooftop-hi, card-aerial, clinic, learning | mixed, mostly ~1.5:1 |
 | Site | `assets/og-card.png` 1200×630, `assets/gradpic.jpg` portrait, `assets/tex/` textures | — |
 
 Many PNG renders are 2–3.4 MB and `og-card.png` is 1.5 MB — prime `optimize` candidates.
