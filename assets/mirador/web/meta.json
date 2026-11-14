@@ -48,5 +48,25 @@
    960,
    1415
   ]
+ },
+ "card-aerial.png": {
+  "base": "card-aerial",
+  "w": 1650,
+  "h": 953,
+  "sizes": [
+   480,
+   960,
+   1650
+  ]
+ },
+ "rooftop-hi.png": {
+  "base": "rooftop-hi",
+  "w": 1524,
+  "h": 1032,
+  "sizes": [
+   480,
+   960,
+   1524
+  ]
  }
 }
