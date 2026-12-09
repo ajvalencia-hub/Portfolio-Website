@@ -23,7 +23,6 @@ Real-estate-development & urbanism portfolio for **Adolfo Valencia** (M.R.E.D.+U
 ├─ robots.txt, sitemap.xml
 ├─ .nojekyll           serve files as-is (no Jekyll processing)
 ├─ assets/             fonts, images, textures, .glb models, viewer scripts
-├─ uploads/            resume PDF goes here
 └─ docs/               design-system reference + handoff notes
 ```
 
@@ -40,5 +39,4 @@ Settings → Pages → Source: **Deploy from a branch** → Branch `main`, folde
 ## Remaining setup
 - **Contact form** — replace `YOUR_FORM_ID` in `contact.html` with a real [Formspree](https://formspree.io) endpoint ID. Until then, the form falls back to opening a pre-filled email.
 - **Analytics** — replace the placeholder `G-XXXXXXXXXX` (all 5 pages) with a real [GA4](https://analytics.google.com) Measurement ID.
-- **Résumé** — drop the PDF at `uploads/adolfo-valencia-resume.pdf` (the homepage "Download PDF" button links there).
 - **Custom domain (optional)** — if you add one, update the absolute URLs (canonical, `og:url`, `og:image`, sitemap, robots) from the `github.io` address to the new domain.
