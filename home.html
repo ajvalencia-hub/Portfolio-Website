@@ -296,14 +296,7 @@
   .card-media.blueprint { background-color: var(--blueprint); background-image: linear-gradient(rgba(31,29,24,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(31,29,24,0.12) 1px, transparent 1px); background-size: 38px 38px; display: flex; align-items: center; justify-content: center; }
   .card-media .rt-idx { font-family: var(--font-display); font-size: clamp(120px, 16vw, 200px); line-height: 1; color: rgba(31,29,24,0.16); }
   .card-media .rt-tag { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--cream); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 14px; z-index: 3; }
-  /* orange wireframe massing cell */
   .wire-cell { position: relative; }
-  .wire-hud { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-family: var(--font-mono); }
-  .wire-hud .wh { position: absolute; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); opacity: 0.62; font-variant-numeric: tabular-nums; }
-  .wire-hud .wh-tl { top: 14px; left: 14px; }
-  .wire-hud .wh-tr { top: 14px; right: 14px; text-align: right; color: var(--orange); opacity: 0.85; }
-  .wire-hud .wh-bl { bottom: 14px; right: 14px; opacity: 0.5; }
-  .wire-green .wh-tr { color: var(--green); }
   .card-body { display: flex; flex-direction: column; justify-content: center; flex: 1; padding: 48px 52px; }
   .card-kick { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
   .card-kick::before { content: ''; width: 26px; height: 2px; background: var(--orange); }
@@ -564,11 +557,6 @@
 
           <div class="folio-item" style="--i:1"><a class="card card-reveal" href="sunnyvale-mixed-use.html">
             <div class="card-media blueprint wire-cell" data-wire data-model="assets/models/sunnyvale.glb">
-              <div class="wire-hud" aria-hidden="true">
-                <span class="wh wh-tl">MASSING // FIG.01</span>
-                <span class="wh wh-tr">FRAME <span class="wh-fr">000000</span> &middot; AZ <span class="wh-az">124.0</span>&deg;</span>
-                <span class="wh wh-bl">RENDER_MODE: WIREFRAME_PRECISION</span>
-              </div>
             </div>
             <div class="card-body">
               <div class="card-kick">Mixed-Use Infill</div>
@@ -586,11 +574,6 @@
 
           <div class="folio-item" style="--i:2"><a class="card card-reveal" href="solace-commons.html">
             <div class="card-media blueprint wire-cell wire-green" data-wire data-model="assets/models/solace.glb" data-color="green" data-az="208">
-              <div class="wire-hud" aria-hidden="true">
-                <span class="wh wh-tl">MASSING // FIG.02</span>
-                <span class="wh wh-tr">FRAME <span class="wh-fr">000000</span> &middot; AZ <span class="wh-az">208.0</span>&deg;</span>
-                <span class="wh wh-bl">RENDER_MODE: WIREFRAME_PRECISION</span>
-              </div>
             </div>
             <div class="card-body">
               <div class="card-kick">Affordable &middot; LIHTC</div>
