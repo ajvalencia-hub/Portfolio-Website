@@ -1,0 +1,92 @@
+{
+ "aerial.jpg": {
+  "base": "aerial",
+  "w": 1440,
+  "h": 734,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "gateway.jpg": {
+  "base": "gateway",
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "piazza.jpg": {
+  "base": "piazza",
+  "w": 1536,
+  "h": 1024,
+  "sizes": [
+   480,
+   960,
+   1536
+  ]
+ },
+ "pool.jpg": {
+  "base": "pool",
+  "w": 1536,
+  "h": 1024,
+  "sizes": [
+   480,
+   960,
+   1536
+  ]
+ },
+ "terrace.jpg": {
+  "base": "terrace",
+  "w": 1536,
+  "h": 1024,
+  "sizes": [
+   480,
+   960,
+   1536
+  ]
+ },
+ "street.jpg": {
+  "base": "street",
+  "w": 1536,
+  "h": 1024,
+  "sizes": [
+   480,
+   960,
+   1536
+  ]
+ },
+ "siteplan.jpg": {
+  "base": "siteplan",
+  "w": 1800,
+  "h": 1251,
+  "sizes": [
+   480,
+   960,
+   1800
+  ]
+ },
+ "walksheds.jpg": {
+  "base": "walksheds",
+  "w": 1318,
+  "h": 1410,
+  "sizes": [
+   480,
+   960,
+   1318
+  ]
+ },
+ "assemblage.jpg": {
+  "base": "assemblage",
+  "w": 1600,
+  "h": 1155,
+  "sizes": [
+   480,
+   960,
+   1600
+  ]
+ }
+}
