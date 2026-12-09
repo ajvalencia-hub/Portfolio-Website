@@ -106,16 +106,6 @@
   /* HERO */
   .chero { position: relative; padding: 64px 34px 44px; border-bottom: 3px solid var(--ink); overflow: hidden; }
 
-  /* availability chip — matches the homepage About chip: solid fill in the
-     .fig-tag / HUD chip vocabulary rather than an outline box. width:fit-content
-     keeps it chip-width even though .rise/flow context resolves display to flex. */
-  .status { display: inline-flex; width: fit-content; align-self: flex-start; align-items: center; gap: 10px; margin-top: 26px; padding: 9px 14px 9px 12px;
-    font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--cream); background: var(--green); box-shadow: 4px 4px 0 rgba(31,29,24,0.16); position: relative; z-index: 1; }
-  .status .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--cream); flex: none; }
-  .status .dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--cream); opacity: 0; animation: availPulse 2.6s cubic-bezier(0.22,1,0.36,1) infinite; }
-  @keyframes availPulse { 0% { transform: scale(0.6); opacity: 0.9; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .status .dot::after { animation: none; opacity: 0.5; transform: none; } }
   .chero-name { position: relative; z-index: 1; font-family: var(--font-phantom); font-weight: 700; text-transform: uppercase; line-height: 0.88; font-size: clamp(54px, 11vw, 150px); margin: 0; letter-spacing: 0.01em; }
   .chero-name .l2 { color: var(--orange); }
   .chero-sub { position: relative; z-index: 1; margin-top: 22px; max-width: 560px; font-size: 14px; line-height: 1.65; }
@@ -259,7 +249,6 @@
       <section class="chero" id="top" data-screen-label="contact-hero">
         <h1 class="chero-name"><span class="rise d1">Let&rsquo;s</span><br /><span class="l2 rise d2">Build.</span></h1>
         <p class="chero-sub rise d3">Master of Real Estate Development &amp; Urbanism candidate at the University of Miami, seeking development, acquisitions, and feasibility roles. Based in Miami — open to relocate. Reach out about projects, roles, or a conversation.</p>
-        <div class="status rise d4"><span class="dot"></span> Open to 2026 roles</div>
       </section>
 
       <!-- MESSAGE FORM -->
