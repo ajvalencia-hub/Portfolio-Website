@@ -11,6 +11,7 @@ Real-estate-development & urbanism portfolio for **Adolfo Valencia** (M.R.E.D.+U
 | `sunnyvale-mixed-use.html` | Project showcase — Sunnyvale Mixed-Use |
 | `solace-commons.html` | Project showcase — Solace Commons |
 | `mirador-manor.html` | Project showcase — Mirador Manor |
+| `station-paseo.html` | Project showcase — Station Paseo |
 | `contact.html` | Contact form + direct-contact grid |
 | `404.html` | Branded not-found page |
 

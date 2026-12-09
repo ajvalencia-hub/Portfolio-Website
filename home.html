@@ -394,6 +394,7 @@
   .card-name-sunnyvale { font-family: 'Chakra Petch', var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
   .card-name-solace { font-family: 'Manrope', var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
   .card-name-mirador { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; letter-spacing: -0.005em; }
+  .card-name-paseo { font-family: 'Archivo', var(--font-display); font-weight: 900; letter-spacing: -0.035em; }
 
   /* regular reading text — Switzer (Fontshare); labels/HUD/stats stay mono */
   .hero-line, .about-bio, .about-block li { font-family: var(--font-text); }
@@ -541,6 +542,7 @@
               <div class="fig-slide on"><img src="assets/sunnyvale/aerial.png" alt="Sunnyvale Mixed-Use — aerial render" loading="lazy" decoding="async" /></div>
               <div class="fig-slide"><img src="assets/solace/aerial.png" alt="Solace Commons — aerial render" loading="lazy" decoding="async" /></div>
               <div class="fig-slide"><img src="assets/mirador/hero.jpg" alt="Mirador Manor — street-level architectural rendering" loading="lazy" decoding="async" /></div>
+              <div class="fig-slide"><img src="assets/station-paseo/aerial.jpg" alt="Station Paseo — aerial render of two buildings around a public paseo" loading="lazy" decoding="async" /></div>
               <span class="fig-tag" id="figTag">Featured · Mixed-Use</span>
             </div>
             <figcaption class="fig-cap">
@@ -616,6 +618,22 @@
                 <div class="st"><span class="v">1.88</span><span class="k">FAR</span></div>
                 <div class="st"><span class="v">$49.9M</span><span class="k">TDC</span></div>
                 <div class="st"><span class="v">12.55%</span><span class="k">IRR</span></div>
+              </div>
+              <span class="card-cta">View project <svg class="arr" viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M0 8h21M14.5 1.5 21 8l-6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></span>
+            </div>
+          </a></div>
+
+          <div class="folio-item" style="--i:3"><a class="card card-reveal" href="station-paseo.html">
+            <div class="card-media"><img src="assets/station-paseo/card-aerial.jpg" alt="Station Paseo aerial render from the south, with the Metrorail line at left" loading="lazy" decoding="async" /></div>
+            <div class="card-body">
+              <div class="card-kick">Mixed-Income &middot; Transit</div>
+              <h3 class="card-name card-name-paseo">Station Paseo</h3>
+              <div class="card-loc">South Miami, FL</div>
+              <div class="card-stats">
+                <div class="st"><span class="v">256</span><span class="k">Units</span></div>
+                <div class="st"><span class="v">510</span><span class="k">Beds</span></div>
+                <div class="st"><span class="v">$193.3M</span><span class="k">TDC</span></div>
+                <div class="st"><span class="v">7.94%</span><span class="k">IRR</span></div>
               </div>
               <span class="card-cta">View project <svg class="arr" viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M0 8h21M14.5 1.5 21 8l-6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></span>
             </div>
@@ -748,7 +766,8 @@
       // markup, so nowrap segments + separate separators have to live in the data.
       ['Featured \u00b7 Mixed-Use', '<span class="cseg"><b>Sunnyvale Mixed-Use</b></span><span class="csep">\u00b7</span><span class="cseg">Downtown Sunnyvale, CA</span><span class="csep">\u00b7</span><span class="cseg">2026</span>', 'Sunnyvale Mixed-Use'],
       ['Featured \u00b7 Affordable', '<span class="cseg"><b>Solace Commons</b></span><span class="csep">\u00b7</span><span class="cseg">Naranja, FL</span><span class="csep">\u00b7</span><span class="cseg">2026</span>', 'Solace Commons'],
-      ['Featured \u00b7 Capstone', '<span class="cseg"><b>Mirador Manor</b></span><span class="csep">\u00b7</span><span class="cseg">Allapattah, Miami</span><span class="csep">\u00b7</span><span class="cseg">2026</span>', 'Mirador Manor']
+      ['Featured \u00b7 Capstone', '<span class="cseg"><b>Mirador Manor</b></span><span class="csep">\u00b7</span><span class="cseg">Allapattah, Miami</span><span class="csep">\u00b7</span><span class="cseg">2026</span>', 'Mirador Manor'],
+      ['Featured \u00b7 Mixed-Income', '<span class="cseg"><b>Station Paseo</b></span><span class="csep">\u00b7</span><span class="cseg">South Miami, FL</span><span class="csep">\u00b7</span><span class="cseg">2026</span>', 'Station Paseo']
     ];
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var i = 0, timer = null, paused = false, dots = [], fill = null;

@@ -17,6 +17,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ajvalencia.com/station-paseo</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ajvalencia.com/contact</loc>
     <priority>0.6</priority>
   </url>
